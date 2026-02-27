@@ -1,4 +1,4 @@
-package local.lyngberg.model;
+package local.lyngberg.models;
 
 import jakarta.persistence.*;
 

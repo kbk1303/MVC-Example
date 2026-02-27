@@ -1,9 +1,9 @@
-package local.lyngberg.interfaceweb;
+package local.lyngberg.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import local.lyngberg.model.Cat;
+import local.lyngberg.models.Cat;
 import local.lyngberg.repositories.CatRepository;
 
 import java.util.List;

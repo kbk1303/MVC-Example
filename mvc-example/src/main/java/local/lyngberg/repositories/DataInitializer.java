@@ -3,7 +3,7 @@ package local.lyngberg.repositories;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-import local.lyngberg.model.Cat;
+import local.lyngberg.models.Cat;
 
 @Component
 public class DataInitializer implements CommandLineRunner {
