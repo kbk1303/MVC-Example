@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+      <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hund vs Kat - MVC Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .pet-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .dog-section { background-color: #ffe6e6; }
+        .cat-section { background-color: #e6f2ff; }
+        .pet-card { margin: 10px 0; padding: 10px; background: white; border-radius: 4px; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+     <button id="randomPetBtn">Tilfældigt Kæledyr</button>
+    <div id="result"></div>
+
+
+    <div class="container">
+        <h1>Hund vs Kat - MVC Demonstrations Eksempel</h1>
+        
+        <div class="pet-section dog-section">
+            <h2>🐕 Hunde Data (fra NodeJS)</h2>
+            <button onclick="loadDogs()">Hent Hunde</button>
+            <div id="dogData"></div>
+        </div>
+        
+        <div class="pet-section cat-section">
+            <h2>🐱 Katte Data (fra Spring Boot + H2)</h2>
+            <button onclick="loadCats()">Hent Katte</button>
+            <div id="catData"></div>
+        </div>
+    </div>
+
+    <script>
+        async function loadDogs() {
+            try {
+                const response = await fetch('http://localhost:3001/api/dogs');
+                const dogs = await response.json();
+                displayPets(dogs, 'dogData', '🐕');
+            } catch (error) {
+                document.getElementById('dogData').innerHTML = `<p>Error: ${error.message}</p>`;
+            }
+        }
+
+        async function loadCats() {
+            try {
+                const response = await fetch('http://localhost:8080/api/cats');
+                const cats = await response.json();
+                displayPets(cats, 'catData', '🐱');
+            } catch (error) {
+                document.getElementById('catData').innerHTML = `<p>Error: ${error.message}</p>`;
+            }
+        }
+
+        function displayPets(pets, elementId, emoji) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = pets.map(pet => `
+                <div class="pet-card">
+                    <strong>${emoji} ${pet.name}</strong><br>
+                    Race: ${pet.breed}<br>
+                    Alder: ${pet.age} år<br>
+                    Beskrivelse: ${pet.description}
+                </div>
+            `).join('');
+        }
+
+        $(document).ready(function() {
+            
+            // Knap click event
+            $('#randomPetBtn').click(function() {
+                
+                // Vælg tilfældigt hund eller kat
+                var isDog = Math.random() < 0.5;
+                var randomId = Math.floor(Math.random() * 4) + 1;
+                var url = isDog ? 'http://localhost:3001/api/dogs/' + randomId : 'http://localhost:8080/api/cats/' + randomId;
+                
+                // jQuery AJAX kald
+                $.ajax({
+                    url: url,
+                    method: 'GET',
+                    success: function(pet) {
+                        // Simpel DOM manipulation
+                        var petType = isDog ? '🐕 Hund' : '🐱 Kat';
+                        $('#result').html(
+                            '<h3>' + petType + '</h3>' +
+                            '<p><strong>Navn:</strong> ' + pet.name + '</p>' +
+                            '<p><strong>Race:</strong> ' + pet.breed + '</p>' +
+                            '<p><strong>Alder:</strong> ' + pet.age + ' år</p>'
+                        );
+                    },
+                    error: function() {
+                        $('#result').html('<p>Fejl: Kunne ikke hente data</p>');
+                    }
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>
